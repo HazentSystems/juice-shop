@@ -59,11 +59,13 @@ export function getUserProfile () {
         if (!code) {
           throw new Error('Username is null')
         }
-        username = eval(code) // eslint-disable-line no-eval
+        // Avoid executing untrusted code. Sanitize and treat the content as a literal username.
+        const sanitized: string = code.replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 64)
+        username = sanitized
       } catch (err) {
         username = '\\' + username
       }
-    } else {
+
       username = '\\' + username
     }
 
